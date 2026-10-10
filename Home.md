@@ -1,1 +1,76 @@
-Welcome to the comics-now wiki!
+# Comics Now! Complete Wiki & Documentation Manual
+
+Welcome to the definitive user, administrator, and developer guide for **Comics Now!** — a modern, self-hosted comic book library server, reader, and organizer.
+
+For the complete REST endpoint reference — every route under `/api/v1` with parameters, request bodies, and admin-only notes — see the companion **[API Documentation](https://github.com/ComicsNow/comics-now/blob/main/docs/API.md)** (`docs/API.md`).
+
+---
+
+# Table of Contents
+1. [What is Comics Now!?](What-is-Comics-Now)
+2. [Installation & Deployment](Installation-and-Deployment)
+   - [Docker (Recommended)](Installation-and-Deployment#docker-recommended)
+   - [Docker Compose](Installation-and-Deployment#docker-compose)
+   - [Bare Metal Installation](Installation-and-Deployment#bare-metal-installation)
+3. [Cloudflare Zero Trust & Authentication](Cloudflare-Zero-Trust-and-Authentication)
+   - [How Cloudflare Access Works](Cloudflare-Zero-Trust-and-Authentication#how-cloudflare-access-works)
+   - [Configuring Environment Variables](Cloudflare-Zero-Trust-and-Authentication#configuring-environment-variables)
+   - [Trusted LAN & Local Auto-Admin](Cloudflare-Zero-Trust-and-Authentication#trusted-lan--local-auto-admin)
+4. [User & Administrator Management](User-and-Administrator-Management)
+   - [The First Admin Account](User-and-Administrator-Management#the-first-admin-account)
+   - [Adding & Elevating Users](User-and-Administrator-Management#adding--elevating-users)
+   - [Granular Library Permissions](User-and-Administrator-Management#granular-library-permissions)
+   - [Admin Impersonation Mode](User-and-Administrator-Management#admin-impersonation-mode)
+   - [User Statistics](User-and-Administrator-Management#user-statistics)
+5. [Libraries, Folder Structures & Scanning](Libraries-Folder-Structures-and-Scanning)
+   - [Adding a Library](Libraries-Folder-Structures-and-Scanning#adding-a-library)
+   - [Metadata Mode vs. Folder Mode](Libraries-Folder-Structures-and-Scanning#metadata-mode-vs-folder-mode)
+   - [Scan Pipeline & Error Safeguards](Libraries-Folder-Structures-and-Scanning#scan-pipeline--error-safeguards)
+   - [Scan Intervals & Scheduling](Libraries-Folder-Structures-and-Scanning#scan-intervals--scheduling)
+6. [Supported Formats, Auto-Conversion & Metadata Storage](Supported-Formats-Conversion-and-Metadata-Storage)
+   - [Supported Formats](Supported-Formats-Conversion-and-Metadata-Storage#supported-formats)
+   - [Automatic PDF & CBR Conversion to CBZ](Supported-Formats-Conversion-and-Metadata-Storage#automatic-pdf--cbr-conversion-to-cbz)
+   - [The 3 Metadata Storage Options](Supported-Formats-Conversion-and-Metadata-Storage#the-3-metadata-storage-options)
+7. [The Tagging Engine & File Organization](Tagging-Engine-and-File-Organization)
+   - [Multi-Source Metadata APIs](Tagging-Engine-and-File-Organization#multi-source-metadata-apis)
+   - [The Tag Comics Now! UI & Matching Workflow](Tagging-Engine-and-File-Organization#the-tag-comics-now-ui--matching-workflow)
+   - [Automatic Renaming & Moving](Tagging-Engine-and-File-Organization#automatic-renaming--moving)
+8. [Smart Guided View & Reading Modes](Smart-Guided-View-and-Reading-Modes)
+   - [How Guided View Works (Deep Learning / ONNX)](Smart-Guided-View-and-Reading-Modes#how-guided-view-works-deep-learning--onnx)
+   - [Admin-Generated, Community Shared](Smart-Guided-View-and-Reading-Modes#admin-generated-community-shared)
+   - [Reading Modes](Smart-Guided-View-and-Reading-Modes#reading-modes)
+   - [Display & Viewport Controls](Smart-Guided-View-and-Reading-Modes#display--viewport-controls)
+   - [Authoring & Editing Guided View with GVE Now!](Smart-Guided-View-and-Reading-Modes#authoring--editing-guided-view-with-gve-now)
+9. [Reading Lists](Reading-Lists)
+   - [Creating & Managing Lists](Reading-Lists#creating--managing-lists)
+   - [Reordering Comics & Lists](Reading-Lists#reordering-comics--lists)
+   - [Syncing Lists to All Users (`syncToAll`)](Reading-Lists#syncing-lists-to-all-users-synctoall)
+   - [Bulk Operations & Import](Reading-Lists#bulk-operations--import)
+10. [Devices, Progress Syncing & Offline PWA](Devices-Progress-Syncing-and-Offline-PWA)
+    - [How Device Tracking Works](Devices-Progress-Syncing-and-Offline-PWA#how-device-tracking-works)
+    - [Cross-Device Reading Progress](Devices-Progress-Syncing-and-Offline-PWA#cross-device-reading-progress)
+    - [The Downloads Queue](Devices-Progress-Syncing-and-Offline-PWA#the-downloads-queue)
+    - [Installing as an Offline PWA](Devices-Progress-Syncing-and-Offline-PWA#installing-as-an-offline-pwa)
+11. [UI Navigation, Views & Long-Press Menus](UI-Navigation-Views-and-Long-Press-Menus)
+    - [Library Card View (Long-Press Actions)](UI-Navigation-Views-and-Long-Press-Menus#library-card-view-long-press-actions)
+    - [Publisher View (Long-Press Actions)](UI-Navigation-Views-and-Long-Press-Menus#publisher-view-long-press-actions)
+    - [Series View (Long-Press Actions)](UI-Navigation-Views-and-Long-Press-Menus#series-view-long-press-actions)
+    - [Comic Card View (Long-Press Actions)](UI-Navigation-Views-and-Long-Press-Menus#comic-card-view-long-press-actions)
+    - [Comic Summary / Details Modal](UI-Navigation-Views-and-Long-Press-Menus#comic-summary--details-modal)
+    - [Editing Singular Comic Metadata](UI-Navigation-Views-and-Long-Press-Menus#editing-singular-comic-metadata)
+    - [Adding Local Comics (Client-Side Reader)](UI-Navigation-Views-and-Long-Press-Menus#adding-local-comics-client-side-reader)
+    - [The User Pill](UI-Navigation-Views-and-Long-Press-Menus#the-user-pill)
+12. [Search, Filtering & Custom Publisher Logos](Search-Filtering-and-Custom-Publisher-Logos)
+    - [Global Search & Smart Filters](Search-Filtering-and-Custom-Publisher-Logos#global-search--smart-filters)
+    - [Custom Publisher Logos](Search-Filtering-and-Custom-Publisher-Logos#custom-publisher-logos)
+13. [Model Context Protocol (MCP) Server](Model-Context-Protocol-MCP-Server)
+    - [Overview](Model-Context-Protocol-MCP-Server#mcp-overview)
+    - [Setup & Launcher](Model-Context-Protocol-MCP-Server#mcp-setup--launcher)
+    - [Client Configuration](Model-Context-Protocol-MCP-Server#client-configuration)
+    - [AI Capabilities](Model-Context-Protocol-MCP-Server#ai-capabilities)
+14. [System Logs & Maintenance](System-Logs-and-Maintenance)
+
+**Companion Document:** [REST API Reference (docs/API.md)](https://github.com/ComicsNow/comics-now/blob/main/docs/API.md)
+
+---
+
