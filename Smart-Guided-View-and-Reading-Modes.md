@@ -5,6 +5,64 @@ Comics Now! features an AI-driven panel detection pipeline:
   - `manga.onnx`: Optimized for Japanese manga layouts (right-to-left).
 - Analyzes page contrast, borders, and margins to compute exact panel coordinates (`[x, y, width, height]`) and speech bubble regions.
 
+## Modal Serverless GPU Acceleration (Cloud GPU Speedup)
+While local CPU detection runs smoothly on modern desktop processors, analyzing hundreds of pages with deep learning neural networks can take 30–60 seconds per issue on low-power servers, NAS hardware, or a Raspberry Pi.
+
+Comics Now! supports offloading panel and dialogue bubble detection to cloud **NVIDIA T4 GPUs** via [Modal](https://modal.com):
+
+| Feature | Local CPU Inference (ONNX) | Modal Serverless GPU (T4) |
+| :--- | :--- | :--- |
+| **Speed per Comic (24-32 pages)** | ~30 – 60 seconds | **~1 – 3 seconds** |
+| **Local CPU Load (Raspberry Pi)** | 100% (High thermal load) | **≤ 50% (Cool & responsive)** |
+| **Parallel Comic Processing** | 1 at a time (Sequential) | **2 comics simultaneously** |
+| **Failure Handling** | N/A | **Automatic fallback to local CPU** |
+
+### Modal Free Tier & $30 Monthly Compute Credits
+Every Modal account includes **$30.00 of recurring free compute credits every calendar month**. Because a single comic costs approximately **$0.0005 to $0.001** of GPU compute time, Modal's free allowance enables analyzing **30,000+ comic pages (~1,500+ issues) each month completely free**.
+
+### How to Add a $30 Budget Cap (Preventing Unexpected Charges)
+To guarantee that you never incur unexpected charges on your credit card beyond Modal's free compute credit:
+
+1. Log into your [Modal Dashboard](https://modal.com).
+2. Navigate to **Settings → Billing / Usage** (or **Workspace Settings → Usage Limits**).
+3. Under **Monthly Spending Limit**, enter:
+   ```text
+   $30.00
+   ```
+4. Set email notification alert thresholds (e.g. at **50%**, **80%**, and **100%**).
+5. Click **Save Changes**.
+
+Once this hard limit is reached, Modal immediately halts cloud function invocations instead of charging your card. Comics Now! detects the spend limit via live telemetry, displays a warning badge in the Admin UI, and automatically reverts to local CPU detection without interruption.
+
+> [!WARNING]
+> **User Responsibility & Billing Safeguards**: It is strictly your responsibility to configure your spending limits in your Modal account dashboard and monitor your usage. Comics Now! provides automated budget monitoring and safe fallbacks to local CPU, but cannot control third-party billing accounts or guarantee that third-party services will not bill you if you choose not to set a spend limit or configure a higher limit.
+
+### Step-by-Step Setup in Comics Now!
+1. **Generate API Credentials**:
+   - In your Modal dashboard, go to **Settings → API Tokens**.
+   - Click **New Token** to generate a **Token ID** (`ak-...`) and **Token Secret** (`as-...`).
+2. **Configure via Web Admin UI**:
+   - Open Comics Now! and go to **Settings → Guided View**.
+   - Check **Use Modal GPU Acceleration**.
+   - Enter your **Token ID** and **Token Secret** (leave Environment as `main`).
+   - Click **Test Connection** — this validates your API credentials and fetches your real-time Modal credit balance.
+   - Click **⚡ Initialize Modal GPU Environment** — this performs a one-time deployment, creating a persistent Modal Volume (`comics-now-models`) and uploading the neural network models.
+   - Under **Processing Concurrency**, select **2 Comics in parallel (Modal GPU)**.
+   - Click **Save Settings**.
+3. **Alternative: Environment Variables (`.env` or Docker Compose)**:
+   ```bash
+   MODAL_TOKEN_ID="ak-..."
+   MODAL_TOKEN_SECRET="as-..."
+   MODAL_ENVIRONMENT="main"
+   ```
+
+### Live Telemetry & Balance Monitoring
+In **Settings → Guided View**, Comics Now! displays a real-time status card showing:
+- **Available Credit**: Remaining free monthly allowance.
+- **Total Credits**: Overall account credit allotment ($30.00).
+- **Metered Cost**: Cloud GPU compute incurred during the active billing cycle.
+- **Billed Cost**: Any billed amount (remains $0.00 when the $30 cap is enforced).
+
 ## Admin-Generated, Community Shared
 - Panel detection is computationally intensive. Therefore, **generating Guided View is an Admin privilege** (via the comic card long-press menu or Comic Summary page).
 - Once computed, the panel maps are saved permanently in the database.
@@ -26,6 +84,12 @@ Switch between reading modes instantly in the reader overlay:
 - **Full Page Overview**: Double-tap in Guided View to view the full page before stepping to the next page's panels.
 - **E-Ink Anti-Ghosting Mode**: Toggle in the fullscreen toolbar cycles **Off → Monochrome → Color**, saved per device (Kindle, Kobo, Onyx Boox, and PocketBook are auto-detected on first visit). **Monochrome** applies a grayscale + contrast filter for black-and-white e-readers; **Color** boosts saturation for color e-paper displays. Both modes disable animations and flash the screen black on each page turn to prevent ghosting.
 - **Cinema Pan (Spreads)**: In Fullscreen, wide double-page spreads pan across automatically when they overflow the screen, starting once per displayed page (a re-render never restarts a pan you've stopped; navigating away and back re-arms it). A **Cinema Pan Spread** badge indicates the spread — tap it to toggle panning manually; spreads that already fit the screen don't pan.
+
+## Fullscreen Thumbnail Filmstrip & Scrubber
+When reading in fullscreen mode on touch tablets, phones, or desktop monitors:
+- **Horizontal Thumbnail Filmstrip**: Displays a touch-scrollable visual reel of all page thumbnails across the comic, allowing you to visually scan chapters, splash pages, and covers without leaving the reader.
+- **Precision Page Scrubber**: A bottom slider bar that lets you jump across 100+ pages smoothly with real-time page number feedback.
+- **Persistent Header Controls**: Fullscreen mode keeps the comic title and close/exit buttons permanently accessible at the top edge with calibrated z-index layering so zoom overlays never obscure navigation.
 
 ## Authoring & Editing Guided View with GVE Now!
 While Comics Now! automatically extracts panels and dialogue balloons via deep learning (`manga.onnx` and `western.onnx`), you can inspect, author, and fine-tune panel coordinates using the official companion application: **[GVE Now! (Guided View Editor)](https://github.com/ComicsNow/gve-now-editor)**.
