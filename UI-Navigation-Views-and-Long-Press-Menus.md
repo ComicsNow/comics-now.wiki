@@ -1,5 +1,13 @@
 Comics Now! features responsive touch controls and context menus accessible via right-click (desktop) or long-press (touch devices):
 
+## Comic Card & Viewer Typography Hierarchy
+Comics Now! applies modern comic editorial typography rules across comic cards, list views, search results, and reader headers:
+- **Strict 2-Line Hierarchy**:
+  - **Line 1 (Series & Issue Number)**: Rendered in punchy, high-contrast Anton condensed display typography (`{Series} #{Number}`).
+  - **Line 2 (Story Title Subtitle)**: Displays the genuine narrative or story arc title (e.g., *"The Court of Owls"*, *"Knightfall Part 1"*).
+  - **Zero Filename Leakage**: Technical filenames (e.g., `Batman_001_(2011)_(Digital)_(Zone-Empire).cbz`) are completely filtered out of subtitle candidates. If a comic does not have an explicit story arc title, Line 2 is left cleanly empty rather than displaying file extensions or redundant series names.
+- **Electric Blue Focus Halos**: Card selection states, keyboard focus, and multi-select modes feature high-contrast electric blue halos (`ring-2 ring-blue-500/80 shadow-[0_0_15px_rgba(59,130,246,0.35)]`) inspired by modern DC Comics design language.
+
 ## Library Card View (Long-Press Actions)
 - **Rescan Folder**: Triggers an immediate rescan of that specific library path.
 - **Edit Library**: Modify display name or storage paths (Admin only).
