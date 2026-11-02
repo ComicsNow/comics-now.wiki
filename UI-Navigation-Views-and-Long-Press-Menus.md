@@ -44,9 +44,10 @@ In the Metadata Editor:
 - Choose metadata destination: **Sidecar XML**, **Database Only**, or **Archive Write-Back**.
 
 ## Adding Local Comics (Client-Side Reader)
-- Navigate to the **Local** tab.
-- Drag-and-drop or select CBZ/CBR files directly from your phone, tablet, or PC.
-- Files are parsed entirely client-side using WebAssembly (`jszip` / `node-unrar-js`) with zero server uploading. Reading progress is stored locally in your browser.
+- Click the **Add Device Library** card on the **Libraries** root view to select a folder of `.cbz` / `.cbr` files from your phone, tablet, or PC.
+- Selected archives are cached directly in IndexedDB as persistent `Blob`s (**Saved on Device**) with a live background sync progress banner (`#device-library-sync-toast`) and in-place card counters, so the browser never re-prompts for file permissions on subsequent visits.
+- Same-named folders are automatically deduplicated, and when both a server library and a local Device Library are present, the app stays on the **Libraries** root view so both collections remain accessible.
+- Files are parsed entirely client-side using WebAssembly (`jszip` / `node-unrar-js`) with zero server uploading.
 
 ## The User Pill
 Located in the bottom-left corner of the interface:

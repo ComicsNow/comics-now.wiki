@@ -18,7 +18,8 @@ Comics Now! supports direct one-click tagging from any web URL:
 
 ## Multi-Source Synthesis & Manual Staging Modal
 When tagging complex issues across divergent sources (e.g., ComicVine having full artist credits while GCD holds precise historical release dates and Goodreads provides graphic novel summaries):
-- **Weighted Field Synthesis**: Automatically combines the most authoritative metadata fields from multiple scraping passes into a cohesive ComicInfo dataset.
+- **Weighted Field Synthesis (Gemini & Non-Gemini)**: Automatically combines the most authoritative metadata fields from multiple scraping passes into a cohesive ComicInfo dataset. In the Manual Search Staging Modal, staging 2 or more candidates synthesizes fields via `POST /api/v1/metadata/synthesize` using Google Gemini AI when enabled, or deterministically via priority/union rules (`synthesizeMetadataDeterministic`) when Gemini is disabled.
+- **Visual Selection Feedback**: Selecting a candidate in manual search highlights the card with an **`✓ Applied`** badge and green ring, while cover preview clicks (`#cover-preview-modal`) are isolated from unsaved-changes warnings.
 - **Side-by-Side Staging Modal**: Preview proposed changes side-by-side with current file metadata. Inspect field differences before committing writes to your library.
 - **Target Selection**: Save synthesized tags to **Sidecar XML (`.ComicInfo.xml`)**, **Database Only**, or **Archive Write-Back** directly into the CBZ archive.
 

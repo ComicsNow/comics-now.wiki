@@ -1,5 +1,6 @@
 ## Global Search & Smart Filters
-- **Global Search Bar**: Instant search across comic titles, series, publishers, writers, artists, and release years.
+- **Global Search Bar & Field Selector**: Instant search across your library with a field filter selector (**All Fields**, **Title**, **Series**, **Publisher**, or **Character**) enforced across both client and server (`GET /api/v1/search?query=...&field=...`).
+- **Multi-Tier Relevance Ranking**: Search results are automatically ordered by relevance tier (exact match $\rightarrow$ prefix match $\rightarrow$ whole-word match $\rightarrow$ series/title match $\rightarrow$ synopsis/character substring match) before alphabetical tie-breaking.
 - **Status Filters**: Filter by **Unread**, **In Progress**, or **Completed**.
 - **Publisher Filters**: Filter reading lists or library views by specific publishers.
 - **Sorting Options**: Sort by Alphabetical (A-Z / Z-A), Issue Number, Publication Date, or Date Added to Library.
