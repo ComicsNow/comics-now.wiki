@@ -100,7 +100,9 @@ Settings are resolved in the following order:
 | `libraries[].hierarchyMode` | `string` | `"metadata"` | `"metadata"` organizes the UI by Publisher and Series extracted from ComicInfo.xml. `"folder"` mirrors the physical folder hierarchy on disk. |
 | `comicsLocation` | `string` | `"/comics"` | Ingestion/inbox workspace where Tag Comics Now! scans for untagged or newly downloaded CBZ files. |
 | `scanIntervalMinutes` | `number` | `5` | Frequency (in minutes) of background filesystem scans to discover new comics. |
-| `allowed_formats` | `string` | `"cbz"` | Permitted archive formats. Automatic conversion converts PDF and CBR to CBZ. |
+| `allowed_formats` | `string` | `"cbz"` | Permitted archive formats (`"cbz"`, `"cbr"`, or `"both"`). Automatic conversion converts PDF and CBR to CBZ in `comicsLocation`. |
+| `delete_cbr_after_conversion` | `boolean` | `false` | Whether to delete (`true`) or keep (`false`, default) original `.cbr` files after converting them to `.cbz`. |
+| `delete_pdf_after_conversion` | `boolean` | `false` | Whether to delete (`true`) or keep (`false`, default) original `.pdf` files after converting them to `.cbz`. |
 | `metadata_storage` | `string` | `"archive"` | Where comic metadata is stored: `"sidecar"` (writes external `.ComicInfo.xml` files alongside the comic), `"archive"` (embeds `ComicInfo.xml` directly inside the `.cbz` zip archive), or `"database"` (stored in SQLite only). |
 
 #### 3. Tag Comics Now! & Metadata Services
